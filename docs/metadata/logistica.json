@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0",
+  "metadataKey": "logistica",
+  "secciones": [
+    {
+      "id": "modalidad",
+      "titulo": "Modalidad de entrega o retiro",
+      "preguntas": [
+        {
+          "id": "pedido_registrado",
+          "label": "Pedido registrado (cliente, contacto y fecha de entrega objetivo del pedido)",
+          "tipo": "select",
+          "opcionesFuente": "pedidos",
+          "opciones": [],
+          "requerida": false,
+          "orden": 0,
+          "categoria": "logistica",
+          "impacta_precio": false
+        },
+        {
+          "id": "modalidad_entrega",
+          "label": "Como se entregara o retirara el pedido",
+          "tipo": "select",
+          "opciones": [
+            "Retiro en local",
+            "Envio a domicilio",
+            "Retiro en paqueteria"
+          ],
+          "requerida": true,
+          "orden": 1,
+          "categoria": "logistica",
+          "impacta_precio": false
+        },
+        {
+          "id": "direccion_envio",
+          "label": "Direccion completa de envio (calle, numero, colonia, CP, ciudad)",
+          "tipo": "textarea",
+          "requerida": false,
+          "orden": 2,
+          "categoria": "logistica",
+          "impacta_precio": false
+        },
+        {
+          "id": "ventana_retiro",
+          "label": "Horario o ventana preferida para retiro en local",
+          "tipo": "text",
+          "requerida": false,
+          "orden": 3,
+          "categoria": "logistica",
+          "impacta_precio": false
+        },
+        {
+          "id": "fecha_preferida",
+          "label": "Fecha preferida de entrega o retiro",
+          "tipo": "date",
+          "requerida": false,
+          "orden": 4,
+          "categoria": "logistica",
+          "impacta_precio": false
+        }
+      ]
+    },
+    {
+      "id": "embalaje_fragilidad",
+      "titulo": "Embalaje y fragilidad",
+      "preguntas": [
+        {
+          "id": "embalaje_especial",
+          "label": "Tipo de embalaje requerido",
+          "tipo": "select",
+          "opciones": [
+            "Estandar (bolsa o caja basica)",
+            "Reforzado (proteccion adicional)",
+            "Anti-impacto (doble capa, relleno)",
+            "Embalaje personalizado (acordar)",
+            "Sin requisitos especiales"
+          ],
+          "requerida": true,
+          "orden": 5,
+          "categoria": "embalaje",
+          "impacta_precio": true
+        },
+        {
+          "id": "requiere_etiquetas",
+          "label": "Se requieren etiquetas o instrucciones visibles en el paquete",
+          "tipo": "checkbox",
+          "requerida": false,
+          "orden": 6,
+          "categoria": "embalaje",
+          "impacta_precio": false
+        },
+        {
+          "id": "nivel_fragilidad",
+          "label": "Nivel de fragilidad del producto",
+          "tipo": "radio",
+          "opciones": ["Baja", "Media", "Alta", "Muy alta"],
+          "requerida": true,
+          "orden": 7,
+          "categoria": "fragilidad",
+          "impacta_precio": true
+        },
+        {
+          "id": "instrucciones_manejo",
+          "label": "Instrucciones de manejo o advertencias para transporte",
+          "tipo": "textarea",
+          "requerida": false,
+          "orden": 8,
+          "categoria": "fragilidad",
+          "impacta_precio": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0",
+  "secciones": [
+    {
+      "id": "reporte",
+      "titulo": "Reporte del caso",
+      "preguntas": [
+        {
+          "id": "canal_reporte",
+          "label": "Canal por el que se recibió el reporte",
+          "tipo": "select",
+          "opciones": [
+            "WhatsApp",
+            "Telefono",
+            "Correo",
+            "Redes sociales",
+            "Presencial",
+            "Otro"
+          ],
+          "requerida": true,
+          "orden": 1,
+          "categoria": "seguimiento",
+          "impacta_precio": false
+        },
+        {
+          "id": "fecha_detectada",
+          "label": "Fecha en que se detectó el problema o necesidad de seguimiento",
+          "tipo": "date",
+          "requerida": true,
+          "orden": 2,
+          "categoria": "seguimiento",
+          "impacta_precio": false
+        },
+        {
+          "id": "afectacion_cliente",
+          "label": "Nivel de afectación para el cliente",
+          "tipo": "radio",
+          "opciones": [
+            "Baja",
+            "Media",
+            "Alta",
+            "Critica"
+          ],
+          "requerida": true,
+          "orden": 3,
+          "categoria": "seguimiento",
+          "impacta_precio": false
+        }
+      ]
+    },
+    {
+      "id": "diagnostico",
+      "titulo": "Diagnóstico inicial",
+      "preguntas": [
+        {
+          "id": "sintoma_principal",
+          "label": "Describe el síntoma principal o motivo de post-venta",
+          "tipo": "textarea",
+          "requerida": true,
+          "orden": 4,
+          "categoria": "diagnostico",
+          "impacta_precio": false
+        },
+        {
+          "id": "uso_real",
+          "label": "Uso real que el cliente le dio al producto",
+          "tipo": "textarea",
+          "requerida": false,
+          "orden": 5,
+          "categoria": "diagnostico",
+          "impacta_precio": false
+        },
+        {
+          "id": "hay_evidencia",
+          "label": "¿Se cuenta con evidencia visual o documental?",
+          "tipo": "checkbox",
+          "requerida": false,
+          "orden": 6,
+          "categoria": "diagnostico",
+          "impacta_precio": false
+        },
+        {
+          "id": "causa_probable",
+          "label": "Causa probable identificada",
+          "tipo": "select",
+          "opciones": [
+            "Diseno",
+            "Impresion",
+            "Material",
+            "Transporte",
+            "Uso del cliente",
+            "Sin diagnostico aun"
+          ],
+          "requerida": true,
+          "orden": 7,
+          "categoria": "diagnostico",
+          "impacta_precio": false
+        }
+      ]
+    },
+    {
+      "id": "accion",
+      "titulo": "Acción requerida",
+      "preguntas": [
+        {
+          "id": "requiere_reimpresion",
+          "label": "¿Requiere reimpresión?",
+          "tipo": "checkbox",
+          "requerida": false,
+          "orden": 8,
+          "categoria": "accion",
+          "impacta_precio": false
+        },
+        {
+          "id": "requiere_ajuste",
+          "label": "¿Requiere ajuste o retrabajo?",
+          "tipo": "checkbox",
+          "requerida": false,
+          "orden": 9,
+          "categoria": "accion",
+          "impacta_precio": false
+        },
+        {
+          "id": "accion_sugerida",
+          "label": "Plan de atención inicial",
+          "tipo": "textarea",
+          "requerida": true,
+          "orden": 10,
+          "categoria": "accion",
+          "impacta_precio": false
+        }
+      ]
+    }
+  ]
+}

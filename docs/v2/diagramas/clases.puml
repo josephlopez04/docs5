@@ -1,0 +1,143 @@
+@startuml
+title 3D Business — Diagrama de clases (dominio v2)
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "Persistencia (Sequelize / MySQL | SQLite)" {
+
+  class User {
+    +id: int
+    +username: string
+    -password_hash: string
+    +role: enum {operador, admin}
+  }
+
+  class Entrevista <<plantilla>> {
+    +id: int
+    +titulo: string
+    +descripcion: string
+    +metadatos_json: JSON
+    +estatus: int {1=activa, 0=inactiva}
+  }
+
+  class RespuestaEntrevista <<captura>> {
+    +id: int
+    +entrevista_id: int
+    +cliente_nombre: string
+    +cliente_contacto: string
+    +respuestas_json: JSON
+    +respuestas_detalle_json: JSON
+    +resumen_precio_json: JSON
+    +observaciones: string
+  }
+
+  class Pedido {
+    +id: int
+    +respuesta_entrevista_id: int {UNIQUE}
+    +estado: enum
+    +precio_estimado: decimal
+    +fecha_entrega_objetivo: date
+    +notas: string
+    --
+    estados: borrador | cotizado | aprobado
+    en_produccion | entregado | cancelado
+  }
+
+  class Incidencia {
+    +id: int
+    +pedido_id: int
+    +respuesta_entrevista_id: int
+    +tipo: enum
+    +estado: enum
+    +prioridad: enum
+    +titulo: string
+    +descripcion: string
+    +resolucion: string
+    +cuestionario_json: JSON
+    +asignado_user_id: int
+    +creado_por_user_id: int
+    --
+    estados: abierta | en_proceso | resuelta | cerrada
+  }
+}
+
+package "Modelo conceptual (metadatos_json / cuestionario_json)" #EEEEEE {
+
+  class EntrevistaMetadata {
+    +schemaVersion: string
+    +metadataKey: string
+    +secciones: SeccionEntrevista[]
+  }
+
+  class SeccionEntrevista {
+    +id: string
+    +titulo: string
+    +preguntas: Pregunta[]
+  }
+
+  class Pregunta {
+    +id: string
+    +label: string
+    +tipo: enum
+    +requerida: boolean
+    +opciones: string[]
+    +opcionesFuente: string
+    +orden: int
+    +categoria: string
+    +impacta_precio: boolean
+    --
+    tipos: text | textarea | number | date
+    select | radio | checkbox
+  }
+
+  class DetalleRespuesta {
+    +preguntaId: string
+    +label: string
+    +valor: any
+    +impacta_precio: boolean
+  }
+
+  class ResumenPrecio {
+    +totalCamposImpacto: int
+    +campos: object[]
+    +nota: string
+  }
+}
+
+' Relaciones persistentes
+Entrevista "1" --> "0..*" RespuestaEntrevista : genera >
+RespuestaEntrevista "1" --> "0..1" Pedido : vincula >
+Pedido "1" --> "0..*" Incidencia : origina >
+User "1" --> "0..*" Incidencia : asigna >
+User "1" --> "0..*" Incidencia : crea >
+
+RespuestaEntrevista ..> Entrevista : entrevista_id
+Incidencia ..> RespuestaEntrevista : trazabilidad
+
+note right of Pedido
+  RF-TR-02: máximo un pedido
+  por respuesta_entrevista_id
+end note
+
+note bottom of Entrevista
+  Plantillas sembradas (seed):
+  • Entrevista 3D
+  • Logística de entrega
+  Sin UI de CRUD (DEC-024)
+end note
+
+note bottom of Incidencia
+  Cuestionario fijo post-venta
+  DEC-022: cuestionario solo en alta
+end note
+
+' Composición JSON
+Entrevista *-- EntrevistaMetadata : metadatos_json
+EntrevistaMetadata *-- SeccionEntrevista
+SeccionEntrevista *-- Pregunta
+RespuestaEntrevista *-- DetalleRespuesta : respuestas_detalle_json
+RespuestaEntrevista *-- ResumenPrecio : resumen_precio_json
+Incidencia *-- EntrevistaMetadata : cuestionario_json
+
+@enduml

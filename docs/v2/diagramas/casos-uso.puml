@@ -1,0 +1,136 @@
+@startuml
+title 3D Business — Diagrama de casos de uso
+
+top to bottom direction
+skinparam actorStyle awesome
+skinparam shadowing false
+skinparam nodesep 45
+skinparam ranksep 35
+skinparam linetype polyline
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor Operador as OP
+actor Administrador as AD
+actor "Sistema\n(backend + SPA)" as SYS
+
+' El administrador hereda las capacidades del operador → evita duplicar ~15 flechas
+AD -[hidden]right- OP
+AD -up-|> OP : <<generalización>>
+
+rectangle "3D Business — Gestión impresión 3D bajo pedido" {
+
+  package "Autenticación" as P_AUTH {
+    usecase "CU-A01\nIniciar sesión (JWT)" as UA01
+    usecase "CU-A02\nConsultar estado\nde sesión" as UA02
+    UA01 -[hidden]right- UA02
+  }
+
+  together {
+    package "Entrevistas y captura" as P_CAP {
+      usecase "CU-01\nSeleccionar plantilla" as U01
+      usecase "CU-02\nCapturar entrevista" as U02
+      usecase "CU-03\nGuardar respuestas" as U03
+      usecase "CU-04\nConsultar historial" as U04
+      usecase "CU-18\nCapturar logística" as U18
+      U01 -[hidden]down- U02
+      U02 -[hidden]down- U03
+      U03 -[hidden]down- U04
+      U04 -[hidden]down- U18
+      U02 ..> U01 : <<include>>
+      U03 ..> U02 : <<include>>
+    }
+
+    package "Pedidos y seguimiento" as P_PED {
+      usecase "CU-09\nListar pedidos" as U09
+      usecase "CU-10\nCrear pedido\ndesde captura" as U10
+      usecase "CU-11\nEditar / eliminar\npedido" as U11
+      usecase "CU-17\nSeguimiento unificado\n(Capturas)" as U17
+      usecase "CU-12\nOpciones de respuestas\n(sistema)" as U12
+      U09 -[hidden]down- U10
+      U10 -[hidden]down- U11
+      U11 -[hidden]down- U17
+      U17 -[hidden]down- U12
+      U17 ..> U09 : <<include>>
+    }
+
+    package "Incidencias post-venta" as P_INC {
+      usecase "CU-13\nListar incidencias" as U13
+      usecase "CU-14\nCrear incidencia\ndesde pedido" as U14
+      usecase "CU-16\nCuestionario post-venta\n(alta)" as U16
+      usecase "CU-15\nAsignar incidencia" as U15
+      usecase "CU-20\nEditar y cerrar\nincidencia" as U20
+      U13 -[hidden]down- U14
+      U14 -[hidden]down- U16
+      U16 -[hidden]down- U15
+      U15 -[hidden]down- U20
+      U16 ..> U14 : <<include>>
+    }
+  }
+
+  together {
+    package "Panel de administración\n<<UI /admin>>" as P_ADM #E3F2FD {
+      usecase "CU-19\nSupervisar negocio\n(dashboard KPIs)" as U19
+      usecase "CU-21\nConsultar documentación\ntécnica (diagramas UML)" as U21
+      U19 -[hidden]down- U21
+    }
+
+    package "Plantillas\n<<solo API — sin UI>>" as P_API #EEEEEE {
+      usecase "CU-05…CU-08\nGestionar plantillas\n(DEC-024)" as U_API
+    }
+  }
+
+  P_CAP -[hidden]right- P_PED
+  P_PED -[hidden]right- P_INC
+  P_ADM -[hidden]right- P_API
+}
+
+' —— Actores → casos de uso (sin duplicar admin/operador) ——
+OP --> UA01
+OP --> UA02
+OP --> U01
+OP --> U02
+OP --> U03
+OP --> U04
+OP --> U18
+OP --> U09
+OP --> U10
+OP --> U11
+OP --> U17
+OP --> U13
+OP --> U14
+OP --> U16
+OP --> U15
+OP --> U20
+
+AD --> U19
+AD --> U21
+AD ..> U_API : <<API>>
+
+SYS --> UA02
+SYS --> U12
+
+' —— Flujo principal (not reasonamiento interno, sin cruzar paquetes) ——
+note as N_FLOW
+  **Flujo operativo principal**
+  CU-01 → CU-02 → CU-03 → CU-10 → CU-18 → CU-17
+  CU-10 también desde CU-19 (panel admin, DEC-025)
+  CU-14 extiende CU-10 · CU-18 extiende CU-10
+end note
+
+note as N_DEC
+  **Referencias**
+  RF-23 / DEC-024: panel /admin
+  RF-24 / CU-21: /admin/documentacion
+  DEC-025: /capturas/nuevo?respuestaId=
+  DEC-022: cuestionario solo lectura en edición
+  RF-TR-05: logística exige pedido_registrado
+end note
+
+P_INC .. N_FLOW
+P_ADM .. N_DEC
+
+@enduml

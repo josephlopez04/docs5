@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "secciones": [
+    {
+      "id": "contexto",
+      "titulo": "Contexto del pedido",
+      "preguntas": [
+        {
+          "id": "tipo_producto",
+          "label": "Tipo de producto requerido",
+          "tipo": "select",
+          "opciones": [
+            "Miniatura personalizada",
+            "Accesorio",
+            "Soporte funcional",
+            "Producto bajo pedido"
+          ],
+          "requerida": true,
+          "orden": 1,
+          "categoria": "producto",
+          "impacta_precio": true
+        },
+        {
+          "id": "uso_final",
+          "label": "Uso final del producto",
+          "tipo": "textarea",
+          "requerida": true,
+          "orden": 2,
+          "categoria": "producto",
+          "impacta_precio": false
+        }
+      ]
+    },
+    {
+      "id": "especificaciones",
+      "titulo": "Especificaciones tecnicas",
+      "preguntas": [
+        {
+          "id": "dimensiones",
+          "label": "Dimensiones aproximadas",
+          "tipo": "text",
+          "requerida": true,
+          "orden": 3,
+          "categoria": "especificaciones",
+          "impacta_precio": true
+        },
+        {
+          "id": "material",
+          "label": "Material preferido",
+          "tipo": "radio",
+          "opciones": ["PLA", "PETG", "Resina", "Sin preferencia"],
+          "requerida": true,
+          "orden": 4,
+          "categoria": "especificaciones",
+          "impacta_precio": true
+        },
+        {
+          "id": "detalle_alto",
+          "label": "Requiere alto nivel de detalle",
+          "tipo": "checkbox",
+          "requerida": false,
+          "orden": 5,
+          "categoria": "especificaciones",
+          "impacta_precio": true
+        }
+      ]
+    },
+    {
+      "id": "comercial",
+      "titulo": "Datos comerciales",
+      "preguntas": [
+        {
+          "id": "cantidad",
+          "label": "Cantidad requerida",
+          "tipo": "number",
+          "requerida": true,
+          "orden": 6,
+          "categoria": "comercial",
+          "impacta_precio": true
+        },
+        {
+          "id": "fecha_entrega",
+          "label": "Fecha objetivo de entrega",
+          "tipo": "date",
+          "requerida": true,
+          "orden": 7,
+          "categoria": "comercial",
+          "impacta_precio": true
+        },
+        {
+          "id": "presupuesto",
+          "label": "Presupuesto estimado",
+          "tipo": "text",
+          "requerida": false,
+          "orden": 8,
+          "categoria": "comercial",
+          "impacta_precio": true
+        }
+      ]
+    }
+  ]
+}
